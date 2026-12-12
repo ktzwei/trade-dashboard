@@ -3,7 +3,7 @@
       --win:#22c55e;--lose:#f43f5e;--be:#9ca3af}
 *{box-sizing:border-box}
 body{font-family:-apple-system,'Segoe UI','PingFang SC',sans-serif;background:var(--bg);
-     color:var(--txt);max-width:960px;margin:0 auto;padding:1.1rem 1rem;line-height:1.45}
+     color:var(--txt);max-width:1280px;margin:0 auto;padding:1.1rem 1rem;line-height:1.45}
 h1{font-size:1.02rem;font-weight:600;margin:.1rem 0 .8rem;letter-spacing:.01em}
 h2{font-size:.88rem;font-weight:600;color:var(--txt);margin-top:1.3rem}
 .topnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px;
@@ -29,6 +29,16 @@ h2{font-size:.88rem;font-weight:600;color:var(--txt);margin-top:1.3rem}
 .card .v{font-size:.95rem;font-weight:650;margin-top:2px;
          font-variant-numeric:tabular-nums}
 .pos{color:var(--win)}.neg{color:var(--lose)}.mut{color:var(--be)}
+.tscroll-top{position:sticky;top:0;z-index:6;overflow-x:auto;overflow-y:hidden;
+             height:14px;background:var(--bg);margin-bottom:2px;display:none;
+             -webkit-overflow-scrolling:touch;
+             scrollbar-color:#4b4b55 var(--bg);scrollbar-width:thin}
+.tscroll-top.show{display:block}
+.tscroll-inner{height:1px}
+.tscroll-top::-webkit-scrollbar,.twrap::-webkit-scrollbar{height:8px}
+.tscroll-top::-webkit-scrollbar-track,.twrap::-webkit-scrollbar-track{background:var(--bg)}
+.tscroll-top::-webkit-scrollbar-thumb,.twrap::-webkit-scrollbar-thumb{background:#3f3f48;border-radius:4px}
+.tscroll-top::-webkit-scrollbar-thumb:hover,.twrap::-webkit-scrollbar-thumb:hover{background:#5a5a66}
 .twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;
        border:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;font-size:.75rem;margin-top:.5rem}
@@ -63,6 +73,10 @@ tr.main td:first-child{position:relative}
 tbody.trade.open tr.main .caret{transform:rotate(90deg)}
 tr.sub td{color:var(--dim);font-size:.72rem;border-bottom:1px dashed var(--line)}
 tr.sub td.bl{color:var(--txt);font-weight:500}
+.add-tag{display:inline-block;font-size:.56rem;color:#60a5fa;
+         border:1px solid rgba(96,165,250,.45);border-radius:4px;
+         padding:0 4px;margin-left:5px;font-weight:500;vertical-align:1px}
+tr.sub td.add-lbl{color:#60a5fa;font-weight:500}
 .mfe-cell{line-height:1.35}
 .mfe-v,.mae-v{display:block;font-variant-numeric:tabular-nums}
 .mfe-v.pos{color:var(--win);font-weight:600}
@@ -99,23 +113,68 @@ tr.sub.sub-research td{white-space:normal;background:rgba(255,255,255,.02);
 a.back{color:#6ab0f3;text-decoration:none;font-size:.8rem}
 a.back:hover{text-decoration:underline}
 @media(min-width:640px){
- body{padding:1.8rem 1.2rem}
+ body{padding:1.6rem 1.4rem}
  h1{font-size:1.15rem}
  h2{font-size:.95rem}
  .cards{grid-template-columns:repeat(6,1fr)}
  .card .v{font-size:1.02rem}
  table{font-size:.8rem}
- th{font-size:.62rem;padding:8px 12px}
- td{padding:8px 12px}
+ th{font-size:.62rem;padding:8px 10px}
+ td{padding:8px 10px}
 }
-</style></head><body><nav class="topnav" aria-label="主导航"><a class="back-link" href="index.html">← 全部周</a><a href="index.html" class="active">成交账本</a><a href="mfe-mae.html">MFE / MAE 研究</a></nav><section class="panel"><h2>09-07当周</h2><p class="sub">周净额 <span class="neg">-0.980 USDT</span> (毛 -0.929 · 费 -0.0511) · 4 笔 · 胜率 25% · <span class="hint">点带 ▸ 的行展开分批 / MFE·MAE 明细 (4 笔)</span></p><div class="cards"><div class="card"><div class="k">TOTAL TRADE</div><div class="v ">4</div></div><div class="card"><div class="k">WIN</div><div class="v pos">1</div></div><div class="card"><div class="k">LOSE</div><div class="v neg">3</div></div><div class="card"><div class="k">BE</div><div class="v mut">0</div></div><div class="card"><div class="k">Win Rate (NO BE)</div><div class="v ">25%</div></div><div class="card"><div class="k">Win Rate (ALL)</div><div class="v ">25%</div></div><div class="card"><div class="k">Total Longs</div><div class="v ">2 · 50%</div></div><div class="card"><div class="k">Total Shorts</div><div class="v ">2 · 0%</div></div><div class="card"><div class="k">获利 (USDT) · 净/毛/费</div><div class="v neg">-0.980<span class='cs'>毛 -0.929 · 费 -0.0511</span></div></div><div class="card"><div class="k">Average Win (净)</div><div class="v pos">+0.115</div></div><div class="card"><div class="k">Average Loss (净)</div><div class="v neg">-0.365</div></div><div class="card"><div class="k">盈亏比</div><div class="v ">0.32</div></div></div><div class='twrap'><table><thead><tr><th>Pair</th><th>L/S</th><th>W/L</th><th class='r'>获利 (净 / 毛 · 费)</th><th class='r'>MFE / MAE</th><th class='r'>开仓价</th><th class='r'>平仓价</th><th class='r'>张数</th><th class='r'>开仓 → 平仓 (北京 / NY)</th></tr></thead><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">ETH/USDT</span></td><td>Short</td><td>L</td><td class="r pnl">-0.233<span class="sub2">毛 -0.218 · 费 -0.0151</span></td><td class="r mfe-cell"><span class="mfe-v mfe-px">+0.44%<em class="mfe-tag nosl">无SL</em></span><span class="mae-v mae-px">-1.48%</span></td><td class="r">2497.56</td><td class="r">2533.86</td><td class="r">0.06</td><td class="r dim"><span class="t1">周一 09-07 02:32 → 10:39</span><span class="sub2">NY 周日 09-06 14:32 → 22:39</span></td></tr><tr class="sub sub-research"><td colspan="9"><div class="res-strip"><div class="res-items"><span class="res-warn">无SL</span><span>极值 <b>2486.51 ~ 2534.43</b></span><span>MFE <b class="pos">+11.05</b> (+0.44%)</span><span>MAE <b class="neg">-36.87</b> (-1.48%)</span><span>浮盈峰值 <b>+0.05 USDT</b> (回吐 0.28)</span></div><a class="res-link" href="mfe-mae.html#OKX-ETH-USDT-SWAP-1788719525076">研究详情 →</a></div></td></tr></tbody><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">BTC/USDT</span></td><td>Long</td><td>L</td><td class="r pnl">-0.140<span class="sub2">毛 -0.132 · 费 -0.0077</span></td><td class="r mfe-cell"><span class="mfe-v mfe-px">+2.07%<em class="mfe-tag nosl">无SL</em></span><span class="mae-v mae-px">-1.74%</span></td><td class="r">78126.9</td><td class="r">76802.1</td><td class="r">0.01</td><td class="r dim"><span class="t1">周二 09-08 15:52 → 周四 09-10 20:47</span><span class="sub2">NY 周二 09-08 03:52 → 周四 09-10 08:47</span></td></tr><tr class="sub sub-research"><td colspan="9"><div class="res-strip"><div class="res-items"><span class="res-warn">无SL</span><span>极值 <b>76766.75 ~ 79744.4</b></span><span>MFE <b class="pos">+1617.5</b> (+2.07%)</span><span>MAE <b class="neg">-1360.15</b> (-1.74%)</span><span>浮盈峰值 <b>+0.16 USDT</b> (回吐 0.30)</span></div><a class="res-link" href="mfe-mae.html#OKX-BTC-USDT-SWAP-1788853935574">研究详情 →</a></div></td></tr></tbody><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">XAU/USDT</span></td><td>Long</td><td>W</td><td class="r pnl">+0.115<span class="sub2">毛 +0.128 · 费 -0.0130</span></td><td class="r mfe-cell"><span class="mfe-v mfe-px">+5.04%<em class="mfe-tag nosl">无SL</em></span><span class="mae-v mae-px">-0.20%</span></td><td class="r">4296.8</td><td class="r">4339.533333</td><td class="r">3</td><td class="r dim"><span class="t1">周三 09-02 09:52 → 周五 09-11 11:22</span><span class="sub2">NY 周二 09-01 21:52 → 周四 09-10 23:22</span></td></tr><tr class="sub W"><td></td><td></td><td class="bl">第1批平</td><td class="r pos">+0.099</td><td></td><td></td><td class="r">4395.4</td><td class="r">1 张</td><td class="r">周五 09-04 20:49<span class="sub2">NY 周五 09-04 08:49</span></td></tr><tr class="sub W"><td></td><td></td><td class="bl">第2批平</td><td class="r pos">+0.030</td><td></td><td></td><td class="r">4311.6</td><td class="r">2 张</td><td class="r">周五 09-11 11:22<span class="sub2">NY 周四 09-10 23:22</span></td></tr><tr class="sub sub-research"><td colspan="9"><div class="res-strip"><div class="res-items"><span class="res-warn">无SL</span><span>极值 <b>4288 ~ 4513.5</b></span><span>MFE <b class="pos">+216.7</b> (+5.04%)</span><span>MAE <b class="neg">-8.8</b> (-0.20%)</span><span>浮盈峰值 <b>+0.64 USDT</b> (回吐 0.53)</span></div><a class="res-link" href="mfe-mae.html#OKX-XAU-USDT-SWAP-1788313928423">研究详情 →</a></div></td></tr></tbody><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">ETH/USDT</span></td><td>Short</td><td>L</td><td class="r pnl">-0.722<span class="sub2">毛 -0.707 · 费 -0.0153</span></td><td class="r mfe-cell"><span class="mfe-v mfe-px">+3.59%<em class="mfe-tag nosl">无SL</em></span><span class="mae-v mae-px">-6.97%</span></td><td class="r">2493.55</td><td class="r">2611.39</td><td class="r">0.06</td><td class="r dim"><span class="t1">周一 09-07 17:12 → 周五 09-11 23:25</span><span class="sub2">NY 周一 09-07 05:12 → 周五 09-11 11:25</span></td></tr><tr class="sub sub-research"><td colspan="9"><div class="res-strip"><div class="res-items"><span class="res-warn">无SL</span><span>极值 <b>2404.03 ~ 2667.35</b></span><span>MFE <b class="pos">+89.52</b> (+3.59%)</span><span>MAE <b class="neg">-173.8</b> (-6.97%)</span><span>浮盈峰值 <b>+0.53 USDT</b> (回吐 1.25)</span></div><a class="res-link" href="mfe-mae.html#OKX-ETH-USDT-SWAP-1788772375323">研究详情 →</a></div></td></tr></tbody></table></div></section>
+</style></head><body><nav class="topnav" aria-label="主导航"><a class="back-link" href="index.html">← 全部周</a><a href="index.html" class="active">成交账本</a><a href="mfe-mae.html">MFE / MAE 研究</a></nav><section class="panel"><h2>09-07当周</h2><p class="sub">周净额 <span class="neg">-0.980 USDT</span> (毛 -0.929 · 费 -0.0511) · 4 笔 · 胜率 25% · <span class="hint">点带 ▸ 的行展开加仓 / 分批 / MFE·MAE 明细 (4 笔)</span></p><div class="cards"><div class="card"><div class="k">TOTAL TRADE</div><div class="v ">4</div></div><div class="card"><div class="k">WIN</div><div class="v pos">1</div></div><div class="card"><div class="k">LOSE</div><div class="v neg">3</div></div><div class="card"><div class="k">BE</div><div class="v mut">0</div></div><div class="card"><div class="k">Win Rate (NO BE)</div><div class="v ">25%</div></div><div class="card"><div class="k">Win Rate (ALL)</div><div class="v ">25%</div></div><div class="card"><div class="k">Total Longs</div><div class="v ">2 · 50%</div></div><div class="card"><div class="k">Total Shorts</div><div class="v ">2 · 0%</div></div><div class="card"><div class="k">获利 (USDT) · 净/毛/费</div><div class="v neg">-0.980<span class='cs'>毛 -0.929 · 费 -0.0511</span></div></div><div class="card"><div class="k">Average Win (净)</div><div class="v pos">+0.115</div></div><div class="card"><div class="k">Average Loss (净)</div><div class="v neg">-0.365</div></div><div class="card"><div class="k">盈亏比</div><div class="v ">0.32</div></div></div><div class='tscroll-top' aria-hidden='true'><div class='tscroll-inner'></div></div><div class='twrap'><table><thead><tr><th>Pair</th><th>L/S</th><th>W/L</th><th class='r'>获利 (净 / 毛 · 费)</th><th class='r'>MFE / MAE</th><th class='r'>开仓价</th><th class='r'>平仓价</th><th class='r'>张数</th><th class='r'>开仓 → 平仓 (北京 / NY)</th></tr></thead><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">ETH/USDT</span></td><td>Short</td><td>L</td><td class="r pnl">-0.233<span class="sub2">毛 -0.218 · 费 -0.0151</span></td><td class="r mfe-cell"><span class="mfe-v mfe-px">+0.44%<em class="mfe-tag nosl">无SL</em></span><span class="mae-v mae-px">-1.48%</span></td><td class="r">2497.56</td><td class="r">2533.86</td><td class="r">0.06</td><td class="r dim"><span class="t1">周一 09-07 02:32 → 10:39</span><span class="sub2">NY 周日 09-06 14:32 → 22:39</span></td></tr><tr class="sub sub-research"><td colspan="9"><div class="res-strip"><div class="res-items"><span class="res-warn">无SL</span><span>极值 <b>2486.51 ~ 2534.43</b></span><span>MFE <b class="pos">+11.05</b> (+0.44%)</span><span>MAE <b class="neg">-36.87</b> (-1.48%)</span><span>浮盈峰值 <b>+0.05 USDT</b> (回吐 0.28)</span></div><a class="res-link" href="mfe-mae.html#OKX-ETH-USDT-SWAP-1788719525076">研究详情 →</a></div></td></tr></tbody><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">BTC/USDT</span></td><td>Long</td><td>L</td><td class="r pnl">-0.140<span class="sub2">毛 -0.132 · 费 -0.0077</span></td><td class="r mfe-cell"><span class="mfe-v mfe-px">+2.07%<em class="mfe-tag nosl">无SL</em></span><span class="mae-v mae-px">-1.74%</span></td><td class="r">78126.9</td><td class="r">76802.1</td><td class="r">0.01</td><td class="r dim"><span class="t1">周二 09-08 15:52 → 周四 09-10 20:47</span><span class="sub2">NY 周二 09-08 03:52 → 周四 09-10 08:47</span></td></tr><tr class="sub sub-research"><td colspan="9"><div class="res-strip"><div class="res-items"><span class="res-warn">无SL</span><span>极值 <b>76766.75 ~ 79744.4</b></span><span>MFE <b class="pos">+1617.5</b> (+2.07%)</span><span>MAE <b class="neg">-1360.15</b> (-1.74%)</span><span>浮盈峰值 <b>+0.16 USDT</b> (回吐 0.30)</span></div><a class="res-link" href="mfe-mae.html#OKX-BTC-USDT-SWAP-1788853935574">研究详情 →</a></div></td></tr></tbody><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">XAU/USDT</span></td><td>Long</td><td>W</td><td class="r pnl">+0.115<span class="sub2">毛 +0.128 · 费 -0.0130</span></td><td class="r mfe-cell"><span class="mfe-v mfe-px">+5.04%<em class="mfe-tag nosl">无SL</em></span><span class="mae-v mae-px">-0.20%</span></td><td class="r">4296.8</td><td class="r">4339.533333</td><td class="r">3</td><td class="r dim"><span class="t1">周三 09-02 09:52 → 周五 09-11 11:22</span><span class="sub2">NY 周二 09-01 21:52 → 周四 09-10 23:22</span></td></tr><tr class="sub W"><td></td><td></td><td class="bl">第1批平</td><td class="r pos">+0.099</td><td></td><td></td><td class="r">4395.4</td><td class="r">1 张</td><td class="r">周五 09-04 20:49<span class="sub2">NY 周五 09-04 08:49</span></td></tr><tr class="sub W"><td></td><td></td><td class="bl">第2批平</td><td class="r pos">+0.030</td><td></td><td></td><td class="r">4311.6</td><td class="r">2 张</td><td class="r">周五 09-11 11:22<span class="sub2">NY 周四 09-10 23:22</span></td></tr><tr class="sub sub-research"><td colspan="9"><div class="res-strip"><div class="res-items"><span class="res-warn">无SL</span><span>极值 <b>4288 ~ 4513.5</b></span><span>MFE <b class="pos">+216.7</b> (+5.04%)</span><span>MAE <b class="neg">-8.8</b> (-0.20%)</span><span>浮盈峰值 <b>+0.64 USDT</b> (回吐 0.53)</span></div><a class="res-link" href="mfe-mae.html#OKX-XAU-USDT-SWAP-1788313928423">研究详情 →</a></div></td></tr></tbody><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">ETH/USDT</span></td><td>Short</td><td>L</td><td class="r pnl">-0.722<span class="sub2">毛 -0.707 · 费 -0.0153</span></td><td class="r mfe-cell"><span class="mfe-v mfe-px">+3.59%<em class="mfe-tag nosl">无SL</em></span><span class="mae-v mae-px">-6.97%</span></td><td class="r">2493.55</td><td class="r">2611.39</td><td class="r">0.06</td><td class="r dim"><span class="t1">周一 09-07 17:12 → 周五 09-11 23:25</span><span class="sub2">NY 周一 09-07 05:12 → 周五 09-11 11:25</span></td></tr><tr class="sub sub-research"><td colspan="9"><div class="res-strip"><div class="res-items"><span class="res-warn">无SL</span><span>极值 <b>2404.03 ~ 2667.35</b></span><span>MFE <b class="pos">+89.52</b> (+3.59%)</span><span>MAE <b class="neg">-173.8</b> (-6.97%)</span><span>浮盈峰值 <b>+0.53 USDT</b> (回吐 1.25)</span></div><a class="res-link" href="mfe-mae.html#OKX-ETH-USDT-SWAP-1788772375323">研究详情 →</a></div></td></tr></tbody></table></div></section>
 <script>
-document.addEventListener('click', function (e) {
-  var tr = e.target.closest('tr.main');
-  if (!tr) return;
-  var tb = tr.closest('tbody.trade');
-  if (!tb || !tb.querySelector('tr.sub')) return;
-  tb.classList.toggle('open');
-});
+(function () {
+  function syncOne(top, wrap) {
+    var inner = top.querySelector('.tscroll-inner');
+    if (!inner) return;
+    var sw = wrap.scrollWidth;
+    var cw = wrap.clientWidth;
+    if (sw > cw + 1) {
+      inner.style.width = sw + 'px';
+      top.classList.add('show');
+      top.scrollLeft = wrap.scrollLeft;
+    } else {
+      top.classList.remove('show');
+    }
+  }
+  function syncAll() {
+    var tops = document.querySelectorAll('.tscroll-top');
+    for (var i = 0; i < tops.length; i++) {
+      var wrap = tops[i].nextElementSibling;
+      if (wrap && wrap.classList.contains('twrap')) syncOne(tops[i], wrap);
+    }
+  }
+  var tops = document.querySelectorAll('.tscroll-top');
+  for (var i = 0; i < tops.length; i++) {
+    (function (top) {
+      var wrap = top.nextElementSibling;
+      if (!wrap || !wrap.classList.contains('twrap')) return;
+      var lock = false;
+      top.addEventListener('scroll', function () {
+        if (lock) return;
+        lock = true;
+        wrap.scrollLeft = top.scrollLeft;
+        lock = false;
+      });
+      wrap.addEventListener('scroll', function () {
+        if (lock) return;
+        lock = true;
+        top.scrollLeft = wrap.scrollLeft;
+        lock = false;
+      });
+    })(tops[i]);
+  }
+  document.addEventListener('click', function (e) {
+    var tr = e.target.closest('tr.main');
+    if (!tr) return;
+    var tb = tr.closest('tbody.trade');
+    if (!tb || !tb.querySelector('tr.sub')) return;
+    tb.classList.toggle('open');
+    syncAll();
+  });
+  window.addEventListener('resize', syncAll);
+  syncAll();
+})();
 </script>
 </body></html>
