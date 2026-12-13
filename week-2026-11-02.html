@@ -104,7 +104,51 @@ tr.sub.sub-research td{white-space:normal;background:rgba(255,255,255,.02);
 .res-link:hover{text-decoration:underline}
 .trade-table :is(th,td){padding-inline:8px}
 .trade-plan,.trade-time{margin-inline-start:auto;white-space:normal;overflow-wrap:anywhere}
-.trade-plan{width:clamp(8.5rem,15vw,11rem)}
+.trade-plan{width:clamp(9rem,15vw,11rem);line-height:1.75;color:#b1b1ba}
+.source{display:inline-block;font-size:.61rem;line-height:1.45;border-radius:4px;
+        padding:0 4px;white-space:nowrap;font-weight:500;vertical-align:1px}
+.order-summary,.trade.open .order-list{display:block;color:#94c6ff}
+.order-list,.trade.open .order-summary{display:none}
+.trade.open .order-list{color:inherit}
+.source.review{background:#1b3230;color:#8bdac8}
+.source.order{background:#1a2c43;color:#94c6ff}
+.source.estimate{background:#382d18;color:#edc47a}
+.trade-table table{margin:0;border-collapse:separate;border-spacing:0}
+.trade-table th{background:var(--card);color:#c6c6ce;letter-spacing:0;font-size:.7rem}
+.trade-table .sub2{font-size:.67rem}
+.trade-table tbody + tbody tr.main td{border-top:1px solid var(--line)}
+.trade-table tr.main td{border-bottom:0}
+.frozen-head{display:none}
+@media(max-width:1024px){
+ .panel .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .panel .card{padding:7px 8px;border-radius:8px}
+ .panel .card .k{letter-spacing:0}
+ .panel .card .v{font-size:.88rem}
+ .trade-table .twrap{border-radius:0 0 8px 8px}
+ .trade-table :is(th,td){padding-inline:6px}
+ .trade-table :is(th,tr.main td,tr.sub:not(.sub-research) td):first-child{
+    position:sticky;left:0;z-index:1;box-shadow:1px 0 var(--line)}
+ .trade-table tr:not(.sub-research) td:first-child{background:var(--bg)}
+ .trade-table .add-tag{display:block;width:fit-content;margin:3px 0 0 14px}
+ .frozen-head{display:block;position:sticky;top:0;height:0;z-index:3;pointer-events:none}
+ .frozen-head>div{overflow:hidden;margin:0 1px;box-shadow:0 2px 6px #0003}
+ .frozen-head table{table-layout:fixed}
+ .frozen-head + .twrap thead{opacity:0}
+}
+@media(max-width:560px){
+ body:has(.panel){padding:12px 8px}
+ .panel{margin:10px 0}
+ .panel .cards{gap:4px}
+ .panel .card .k{font-size:.64rem;letter-spacing:0}
+ .panel .card .v .cs{display:none}
+ .panel .card .v{font-size:.9rem}
+ .trade-table tr.main td:nth-child(3){white-space:normal;max-width:3rem}
+ .trade-table .pnl .sub2{white-space:normal;width:6rem;text-wrap:balance}
+ .trade-table th{font-size:.67rem}
+ .trade-table tr.main td{padding-block:9px}
+ .trade-table .pair{font-size:.7rem}
+ .trade-table .trade-plan{width:9.5rem}
+}
 .trade-time{display:block;width:clamp(9.25rem,18vw,14rem)}
 .trade-time .time-part{display:inline-block}
 .hint{color:var(--dim);opacity:.8}
@@ -126,17 +170,33 @@ a.back:hover{text-decoration:underline}
  th{font-size:.62rem;padding:8px 10px}
  td{padding:8px 10px}
 }
-</style></head><body><nav class="topnav" aria-label="主导航"><a class="back-link" href="index.html">← 全部周</a><a href="index.html" class="active">成交账本</a><a href="mfe-mae.html">MFE / MAE 研究</a></nav><section class="panel"><h2>11-02当周</h2><p class="sub">周净额 <span class="neg">-1.138 USDT</span> (毛 -1.083 · 费 -0.0551) · 2 笔 · 胜率 0% · <span class="hint">点带 ▸ 的行展开加仓 / 分批 / MFE·MAE 明细 (2 笔)</span></p><div class="cards"><div class="card"><div class="k">TOTAL TRADE</div><div class="v ">2</div></div><div class="card"><div class="k">WIN</div><div class="v pos">0</div></div><div class="card"><div class="k">LOSE</div><div class="v neg">2</div></div><div class="card"><div class="k">BE</div><div class="v mut">0</div></div><div class="card"><div class="k">Win Rate (NO BE)</div><div class="v ">0%</div></div><div class="card"><div class="k">Win Rate (ALL)</div><div class="v ">0%</div></div><div class="card"><div class="k">Total Longs</div><div class="v ">1 · 0%</div></div><div class="card"><div class="k">Total Shorts</div><div class="v ">1 · 0%</div></div><div class="card"><div class="k">获利 (USDT) · 净/毛/费</div><div class="v neg">-1.138<span class='cs'>毛 -1.083 · 费 -0.0551</span></div></div><div class="card"><div class="k">Average Win (净)</div><div class="v pos">+0.000</div></div><div class="card"><div class="k">Average Loss (净)</div><div class="v neg">-0.569</div></div><div class="card"><div class="k">盈亏比</div><div class="v ">0.00</div></div></div><div class='trade-table'><div class='twrap' role='region' aria-label='成交明细' tabindex='0'><table><thead><tr><th>Pair</th><th>L/S</th><th>W/L</th><th class='r'>获利 (净 / 毛 · 费)</th><th class='r'>实际 R</th><th class='r'>MFE / MAE</th><th class='r'>开仓价<span class='sub2'>初始止盈 / 止损</span></th><th class='r'>平仓价</th><th class='r'>张数</th><th class='r'>开仓 → 平仓<span class='sub2'>北京 / NY</span></th></tr></thead><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">HYPE/USDT</span></td><td>Long</td><td>L</td><td class="r pnl">-0.005<span class="sub2">毛 +0.023 · 费 -0.0284</span></td><td class="r"><span class="act-r mut">0.00R</span></td><td class="r mfe-cell"><span class="mfe-v pos">+1.53R</span><span class="mae-v neg">-0.93R</span></td><td class="r">83.981<span class="sub2 trade-plan">初始止盈 90<br>初始止损 80.7</span></td><td class="r"><span title="完整价格 84.0385">84.038</span></td><td class="r">4</td><td class="r dim"><span class="trade-time"><span class="time-part">周三 11-04 08:23 →</span> <span class="time-part">周四 11-05 21:37</span><span class="sub2"><span class="time-part">NY 周二 11-03 19:23 →</span> <span class="time-part">周四 11-05 08:37</span></span></span></td></tr><tr class="sub L"><td></td><td></td><td class="bl">第1批平</td><td class="r pos">+0.518</td><td></td><td></td><td></td><td class="r">86.572</td><td class="r">2 张</td><td class="r"><span class="trade-time"><span class="time-part">周三 11-04 17:50</span><span class="sub2"><span class="time-part">NY 周三 11-04 04:50</span></span></span></td></tr><tr class="sub L"><td></td><td></td><td class="bl">第2批平</td><td class="r neg">-0.495</td><td></td><td></td><td></td><td class="r">81.505</td><td class="r">2 张</td><td class="r"><span class="trade-time"><span class="time-part">周四 11-05 21:37</span><span class="sub2"><span class="time-part">NY 周四 11-05 08:37</span></span></span></td></tr><tr class="sub sub-research"><td colspan="10"><div class="res-strip"><div class="res-items"><span>原始SL <b>80.7</b></span><span>MFE <b class="pos">+1.53R</b> (+5.96%)</span><span>MAE <b class="neg">-0.93R</b> (-3.64%)</span><span class="res-chip">触达 1.5R</span><span>浮盈峰值 <b>+1.47 USDT</b> (回吐 1.47)</span><span>原计划模拟 <b>触及SL (-1.00R)</b></span><span>实际R <b class="mut">0.00R</b> (净R)</span></div><a class="res-link" href="mfe-mae.html#OKX-HYPE-USDT-SWAP-1793751791498">研究详情 →</a></div></td></tr></tbody><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">ZEC/USDT</span></td><td>Short</td><td>L</td><td class="r pnl">-1.132<span class="sub2">毛 -1.106 · 费 -0.0267</span></td><td class="r"><span class="act-r neg">-1.02R</span></td><td class="r mfe-cell"><span class="mfe-v pos">+0.12R</span><span class="mae-v neg">-1.03R</span></td><td class="r">1306.97<span class="sub2 trade-plan">初始止盈 1127<br>初始止损 1362.26</span></td><td class="r">1362.26</td><td class="r">2</td><td class="r dim"><span class="trade-time"><span class="time-part">周五 11-06 20:20 →</span> <span class="time-part">22:38</span><span class="sub2"><span class="time-part">NY 周五 11-06 07:20 →</span> <span class="time-part">09:38</span></span></span></td></tr><tr class="sub sub-research"><td colspan="10"><div class="res-strip"><div class="res-items"><span>原始SL <b>1362.26</b></span><span>MFE <b class="pos">+0.12R</b> (+0.51%)</span><span>MAE <b class="neg">-1.03R</b> (-4.34%)</span><span>浮盈峰值 <b>+0.12 USDT</b> (回吐 1.25)</span><span>原计划模拟 <b>触及SL (-1.00R)</b></span><span>实际R <b class="neg">-1.02R</b> (净R)</span></div><a class="res-link" href="mfe-mae.html#OKX-ZEC-USDT-SWAP-1793967659944">研究详情 →</a></div></td></tr></tbody></table></div><label class='table-scroll' hidden>横向滚动<input type='range' min='0' max='0' step='any' value='0'></label></div></section>
+</style></head><body><nav class="topnav" aria-label="主导航"><a class="back-link" href="index.html">← 全部周</a><a href="index.html" class="active">成交账本</a><a href="mfe-mae.html">MFE / MAE 研究</a></nav><section class="panel"><h2>11-02当周</h2><p class="sub">周净额 <span class="neg">-1.138 USDT</span> (毛 -1.083 · 费 -0.0551) · 2 笔 · 胜率 0% · <span class="hint">点 ▸ 查看明细</span></p><div class="cards"><div class="card"><div class="k">已平仓</div><div class="v ">2</div></div><div class="card"><div class="k">盈利</div><div class="v pos">0</div></div><div class="card"><div class="k">亏损</div><div class="v neg">2</div></div><div class="card"><div class="k">保本</div><div class="v mut">0</div></div><div class="card"><div class="k">胜率 · 不含保本</div><div class="v ">0%</div></div><div class="card"><div class="k">胜率 · 含保本</div><div class="v ">0%</div></div><div class="card"><div class="k">多单 · 胜率</div><div class="v ">1 · 0%</div></div><div class="card"><div class="k">空单 · 胜率</div><div class="v ">1 · 0%</div></div><div class="card"><div class="k">净收益 · USDT</div><div class="v neg">-1.138<span class='cs'>毛 -1.083 · 费 -0.0551</span></div></div><div class="card"><div class="k">平均净盈利</div><div class="v pos">+0.000</div></div><div class="card"><div class="k">平均净亏损</div><div class="v neg">-0.569</div></div><div class="card"><div class="k">盈亏比</div><div class="v ">0.00</div></div></div><div class='trade-table'><div class='twrap' role='region' aria-label='成交明细' tabindex='0'><table><thead><tr><th>品种<span class='sub2'>OKX 成交</span></th><th>方向</th><th>结果</th><th class='r'>获利 (净 / 毛 · 费)</th><th class='r'>实际 R<span class='sub2'>复盘计算</span></th><th class='r'>MFE / MAE<span class='sub2'>复盘计算</span></th><th class='r'>开仓价<span class='sub2'>初始止盈 / 止损</span></th><th class='r'>平仓价</th><th class='r'>张数</th><th class='r'>开仓 → 平仓<span class='sub2'>北京 / NY</span></th></tr></thead><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">HYPE/USDT</span></td><td>Long</td><td>L</td><td class="r pnl">-0.005<span class="sub2">毛 +0.023 · 费 -0.0284</span></td><td class="r"><span class="act-r mut">0.00R</span></td><td class="r mfe-cell"><span class="mfe-v pos">+1.53R</span><span class="mae-v neg">-0.93R</span></td><td class="r">83.981<span class="sub2 trade-plan">初始止盈 90 <span class="source review">委托截图</span><br>初始止损 80.7 <span class="source review">委托截图</span><span class="order-summary">OKX 候选 · 4 笔 ▸</span><span class="order-list"><span class="source order">OKX 候选</span> 4 张（已撤）<br>止盈 90 / 止损 80.7<br><span class="source order">OKX 候选</span> 2 张（已撤）<br>止盈 87.387 / 止损 —<br><span class="source order">OKX 候选</span> 2 张<br>止盈 — / 止损 81.512<br><span class="source order">OKX 候选</span> 2 张（已撤）<br>止盈 90.092 / 止损 —</span></span></td><td class="r"><span title="完整价格 84.0385">84.038</span></td><td class="r">4</td><td class="r dim"><span class="trade-time"><span class="time-part">周三 11-04 08:23 →</span> <span class="time-part">周四 11-05 21:37</span><span class="sub2"><span class="time-part">NY 周二 11-03 19:23 →</span> <span class="time-part">周四 11-05 08:37</span></span></span></td></tr><tr class="sub L"><td></td><td></td><td class="bl">第1批平</td><td class="r pos">+0.518</td><td></td><td></td><td></td><td class="r">86.572</td><td class="r">2 张</td><td class="r"><span class="trade-time"><span class="time-part">周三 11-04 17:50</span><span class="sub2"><span class="time-part">NY 周三 11-04 04:50</span></span></span></td></tr><tr class="sub L"><td></td><td></td><td class="bl">第2批平</td><td class="r neg">-0.495</td><td></td><td></td><td></td><td class="r">81.505</td><td class="r">2 张</td><td class="r"><span class="trade-time"><span class="time-part">周四 11-05 21:37</span><span class="sub2"><span class="time-part">NY 周四 11-05 08:37</span></span></span></td></tr><tr class="sub sub-research"><td colspan="10"><div class="res-strip"><div class="res-items"><span>原始SL <b>80.7</b></span><span>MFE <b class="pos">+1.53R</b> (+5.96%)</span><span>MAE <b class="neg">-0.93R</b> (-3.64%)</span><span class="res-chip">触达 1.5R</span><span>浮盈峰值 <b>+1.47 USDT</b> (回吐 1.47)</span><span>原计划模拟 <b>触及SL (-1.00R)</b></span><span>实际R <b class="mut">0.00R</b> (净R)</span></div><a class="res-link" href="mfe-mae.html#OKX-HYPE-USDT-SWAP-1793751791498">研究详情 →</a></div></td></tr></tbody><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">ZEC/USDT</span></td><td>Short</td><td>L</td><td class="r pnl">-1.132<span class="sub2">毛 -1.106 · 费 -0.0267</span></td><td class="r"><span class="act-r neg">-1.02R</span></td><td class="r mfe-cell"><span class="mfe-v pos">+0.12R</span><span class="mae-v neg">-1.03R</span></td><td class="r">1306.97<span class="sub2 trade-plan">初始止盈 1127 <span class="source review">Docs</span><br>初始止损 1362.26 <span class="source review">Docs</span><br><span class="source order">OKX 候选</span> 2 张<br>止盈 1135 / 止损 1360</span></td><td class="r">1362.26</td><td class="r">2</td><td class="r dim"><span class="trade-time"><span class="time-part">周五 11-06 20:20 →</span> <span class="time-part">22:38</span><span class="sub2"><span class="time-part">NY 周五 11-06 07:20 →</span> <span class="time-part">09:38</span></span></span></td></tr><tr class="sub sub-research"><td colspan="10"><div class="res-strip"><div class="res-items"><span>原始SL <b>1362.26</b></span><span>MFE <b class="pos">+0.12R</b> (+0.51%)</span><span>MAE <b class="neg">-1.03R</b> (-4.34%)</span><span>浮盈峰值 <b>+0.12 USDT</b> (回吐 1.25)</span><span>原计划模拟 <b>触及SL (-1.00R)</b></span><span>实际R <b class="neg">-1.02R</b> (净R)</span></div><a class="res-link" href="mfe-mae.html#OKX-ZEC-USDT-SWAP-1793967659944">研究详情 →</a></div></td></tr></tbody></table></div><label class='table-scroll' hidden>横向滚动<input type='range' min='0' max='0' step='any' value='0'></label></div></section>
 <script>
 (function () {
   document.querySelectorAll('.trade-table').forEach(function (section) {
     var wrap = section.querySelector('.twrap');
     var controls = section.querySelector('.table-scroll');
     var slider = controls.querySelector('input');
+    // Keep the header in the page scroll context, outside the horizontal scroller.
+    var table = wrap.querySelector('table');
+    var head = document.createElement('div');
+    head.className = 'frozen-head';
+    head.setAttribute('aria-hidden', 'true');
+    var viewport = head.appendChild(document.createElement('div'));
+    var copy = viewport.appendChild(table.cloneNode(false));
+    copy.appendChild(table.tHead.cloneNode(true));
+    section.prepend(head);
     function syncPosition() {
+      viewport.scrollLeft = wrap.scrollLeft;
       slider.value = wrap.scrollLeft;
     }
     function syncSize() {
+      if (head.offsetWidth) {
+        copy.style.width = table.getBoundingClientRect().width + 'px';
+        Array.from(table.tHead.rows[0].cells).forEach(function (cell, index) {
+          copy.tHead.rows[0].cells[index].style.width = cell.getBoundingClientRect().width + 'px';
+        });
+      }
       slider.max = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
       controls.hidden = Number(slider.max) === 0;
       syncPosition();
@@ -153,7 +213,9 @@ a.back:hover{text-decoration:underline}
     }, {passive: false});
     var observer = new ResizeObserver(syncSize);
     observer.observe(wrap);
-    observer.observe(wrap.querySelector('table'));
+    observer.observe(table);
+    observer.observe(head);
+    Array.from(table.tHead.rows[0].cells).forEach(cell => observer.observe(cell));
     syncSize();
   });
   document.addEventListener('click', function (e) {
