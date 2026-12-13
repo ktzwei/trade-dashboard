@@ -29,18 +29,16 @@ h2{font-size:.88rem;font-weight:600;color:var(--txt);margin-top:1.3rem}
 .card .v{font-size:.95rem;font-weight:650;margin-top:2px;
          font-variant-numeric:tabular-nums}
 .pos{color:var(--win)}.neg{color:var(--lose)}.mut{color:var(--be)}
-.tscroll-top{position:sticky;top:0;z-index:6;overflow-x:auto;overflow-y:hidden;
-             height:14px;background:var(--bg);margin-bottom:2px;display:none;
-             -webkit-overflow-scrolling:touch;
-             scrollbar-color:#4b4b55 var(--bg);scrollbar-width:thin}
-.tscroll-top.show{display:block}
-.tscroll-inner{height:1px}
-.tscroll-top::-webkit-scrollbar,.twrap::-webkit-scrollbar{height:8px}
-.tscroll-top::-webkit-scrollbar-track,.twrap::-webkit-scrollbar-track{background:var(--bg)}
-.tscroll-top::-webkit-scrollbar-thumb,.twrap::-webkit-scrollbar-thumb{background:#3f3f48;border-radius:4px}
-.tscroll-top::-webkit-scrollbar-thumb:hover,.twrap::-webkit-scrollbar-thumb:hover{background:#5a5a66}
 .twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;
        border:1px solid var(--line)}
+.trade-table .twrap{overscroll-behavior-x:contain}
+.trade-table:has(.table-scroll:not([hidden])) .twrap{scrollbar-width:none}
+.table-scroll:not([hidden]){display:flex}
+.table-scroll{position:sticky;bottom:0;z-index:2;align-items:center;gap:12px;
+              padding:4px 10px 4px 12px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--txt);font-size:.72rem;white-space:nowrap}
+.table-scroll input{flex:1;min-width:0;height:24px;margin:0;
+                    accent-color:#6ab0f3;color-scheme:dark;cursor:ew-resize}
 table{border-collapse:collapse;width:100%;font-size:.75rem;margin-top:.5rem}
 th{color:var(--dim);text-align:left;padding:7px 10px;font-size:.58rem;
    text-transform:uppercase;letter-spacing:.06em;font-weight:500;
@@ -104,7 +102,11 @@ tr.sub.sub-research td{white-space:normal;background:rgba(255,255,255,.02);
           border-radius:4px;padding:1px 5px}
 .res-link{color:#6ab0f3;text-decoration:none;white-space:nowrap;font-weight:500}
 .res-link:hover{text-decoration:underline}
-.t1{display:block;white-space:nowrap}
+.trade-table :is(th,td){padding-inline:8px}
+.trade-plan,.trade-time{margin-inline-start:auto;white-space:normal;overflow-wrap:anywhere}
+.trade-plan{width:clamp(8.5rem,15vw,11rem)}
+.trade-time{display:block;width:clamp(9.25rem,18vw,14rem)}
+.trade-time .time-part{display:inline-block}
 .hint{color:var(--dim);opacity:.8}
 .card .v .cs{display:block;font-size:.6rem;color:var(--dim);font-weight:400;margin-top:2px;
             letter-spacing:0;text-transform:none}
@@ -124,59 +126,43 @@ a.back:hover{text-decoration:underline}
  th{font-size:.62rem;padding:8px 10px}
  td{padding:8px 10px}
 }
-</style></head><body><nav class="topnav" aria-label="主导航"><a class="back-link" href="index.html">← 全部周</a><a href="index.html" class="active">成交账本</a><a href="mfe-mae.html">MFE / MAE 研究</a></nav><section class="panel"><h2>09-21当周</h2><p class="sub">周净额 <span class="neg">-0.156 USDT</span> (毛 -0.143 · 费 -0.0130) · 1 笔 · 胜率 0% · 1 笔加仓 · <span class="hint">点带 ▸ 的行展开加仓 / 分批 / MFE·MAE 明细 (1 笔)</span></p><div class="cards"><div class="card"><div class="k">TOTAL TRADE</div><div class="v ">1</div></div><div class="card"><div class="k">WIN</div><div class="v pos">0</div></div><div class="card"><div class="k">LOSE</div><div class="v neg">1</div></div><div class="card"><div class="k">BE</div><div class="v mut">0</div></div><div class="card"><div class="k">Win Rate (NO BE)</div><div class="v ">0%</div></div><div class="card"><div class="k">Win Rate (ALL)</div><div class="v ">0%</div></div><div class="card"><div class="k">Total Longs</div><div class="v ">1 · 0%</div></div><div class="card"><div class="k">Total Shorts</div><div class="v ">0 · -</div></div><div class="card"><div class="k">获利 (USDT) · 净/毛/费</div><div class="v neg">-0.156<span class='cs'>毛 -0.143 · 费 -0.0130</span></div></div><div class="card"><div class="k">Average Win (净)</div><div class="v pos">+0.000</div></div><div class="card"><div class="k">Average Loss (净)</div><div class="v neg">-0.156</div></div><div class="card"><div class="k">盈亏比</div><div class="v ">0.00</div></div></div><div class='tscroll-top' aria-hidden='true'><div class='tscroll-inner'></div></div><div class='twrap'><table><thead><tr><th>Pair</th><th>L/S</th><th>W/L</th><th class='r'>获利 (净 / 毛 · 费)</th><th class='r'>实际 R</th><th class='r'>MFE / MAE</th><th class='r'>开仓价 / 初始止盈止损</th><th class='r'>平仓价</th><th class='r'>张数</th><th class='r'>开仓 → 平仓 (北京 / NY)</th></tr></thead><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">XAU/USDT</span><span class="add-tag">加仓</span></td><td>Long</td><td>L</td><td class="r pnl">-0.156<span class="sub2">毛 -0.143 · 费 -0.0130</span></td><td class="r"><span class="act-r neg est-r">-2.94R<em class="mfe-tag est">估</em></span></td><td class="r mfe-cell"><span class="mfe-v pos">+0.42R</span><span class="mae-v neg">-1.00R</span></td><td class="r">4352.766667<span class="sub2">均价 (2批)</span><span class="sub2">止盈候选 4430 / 4460.5 · 初始止损 4305.2</span></td><td class="r">4305.2</td><td class="r">3</td><td class="r dim"><span class="t1">周一 09-21 20:27 → 周二 09-22 15:54</span><span class="sub2">NY 周一 09-21 08:27 → 周二 09-22 03:54</span></td></tr><tr class="sub L"><td></td><td></td><td class="bl add-lbl">首仓开</td><td class="r dim">—</td><td></td><td></td><td class="r">4358.1</td><td></td><td class="r">1 张</td><td class="r">周一 09-21 20:27<span class="sub2">NY 周一 09-21 08:27</span></td></tr><tr class="sub L"><td></td><td></td><td class="bl add-lbl">加仓1</td><td class="r dim">—</td><td></td><td></td><td class="r">4350.1</td><td></td><td class="r">2 张</td><td class="r">周一 09-21 22:00<span class="sub2">NY 周一 09-21 10:00</span></td></tr><tr class="sub sub-research"><td colspan="10"><div class="res-strip"><div class="res-items"><span>原始SL <b>4305.2</b></span><span>MFE <b class="pos">+0.42R</b> (+0.51%)</span><span>MAE <b class="neg">-1.00R</b> (-1.21%)</span><span>浮盈峰值 <b>+0.08 USDT</b> (回吐 0.23)</span><span>实际R <b class="neg">-2.94R</b> (首单1R估)</span></div><a class="res-link" href="mfe-mae.html#OKX-XAU-USDT-SWAP-1789993663842">研究详情 →</a></div></td></tr></tbody></table></div></section>
+</style></head><body><nav class="topnav" aria-label="主导航"><a class="back-link" href="index.html">← 全部周</a><a href="index.html" class="active">成交账本</a><a href="mfe-mae.html">MFE / MAE 研究</a></nav><section class="panel"><h2>09-21当周</h2><p class="sub">周净额 <span class="neg">-0.156 USDT</span> (毛 -0.143 · 费 -0.0130) · 1 笔 · 胜率 0% · 1 笔加仓 · <span class="hint">点带 ▸ 的行展开加仓 / 分批 / MFE·MAE 明细 (1 笔)</span></p><div class="cards"><div class="card"><div class="k">TOTAL TRADE</div><div class="v ">1</div></div><div class="card"><div class="k">WIN</div><div class="v pos">0</div></div><div class="card"><div class="k">LOSE</div><div class="v neg">1</div></div><div class="card"><div class="k">BE</div><div class="v mut">0</div></div><div class="card"><div class="k">Win Rate (NO BE)</div><div class="v ">0%</div></div><div class="card"><div class="k">Win Rate (ALL)</div><div class="v ">0%</div></div><div class="card"><div class="k">Total Longs</div><div class="v ">1 · 0%</div></div><div class="card"><div class="k">Total Shorts</div><div class="v ">0 · -</div></div><div class="card"><div class="k">获利 (USDT) · 净/毛/费</div><div class="v neg">-0.156<span class='cs'>毛 -0.143 · 费 -0.0130</span></div></div><div class="card"><div class="k">Average Win (净)</div><div class="v pos">+0.000</div></div><div class="card"><div class="k">Average Loss (净)</div><div class="v neg">-0.156</div></div><div class="card"><div class="k">盈亏比</div><div class="v ">0.00</div></div></div><div class='trade-table'><div class='twrap' role='region' aria-label='成交明细' tabindex='0'><table><thead><tr><th>Pair</th><th>L/S</th><th>W/L</th><th class='r'>获利 (净 / 毛 · 费)</th><th class='r'>实际 R</th><th class='r'>MFE / MAE</th><th class='r'>开仓价<span class='sub2'>初始止盈 / 止损</span></th><th class='r'>平仓价</th><th class='r'>张数</th><th class='r'>开仓 → 平仓<span class='sub2'>北京 / NY</span></th></tr></thead><tbody class="trade"><tr class="main has-sub"><td><span class="caret">▸</span><span class="pair">XAU/USDT</span><span class="add-tag">加仓</span></td><td>Long</td><td>L</td><td class="r pnl">-0.156<span class="sub2">毛 -0.143 · 费 -0.0130</span></td><td class="r"><span class="act-r neg est-r">-2.94R<em class="mfe-tag est">估</em></span></td><td class="r mfe-cell"><span class="mfe-v pos">+0.42R</span><span class="mae-v neg">-1.00R</span></td><td class="r">4352.766667<span class="sub2">均价 (2批)</span><span class="sub2 trade-plan">止盈候选 4430 / 4460.5<br>初始止损 4305.2</span></td><td class="r">4305.2</td><td class="r">3</td><td class="r dim"><span class="trade-time"><span class="time-part">周一 09-21 20:27 →</span> <span class="time-part">周二 09-22 15:54</span><span class="sub2"><span class="time-part">NY 周一 09-21 08:27 →</span> <span class="time-part">周二 09-22 03:54</span></span></span></td></tr><tr class="sub L"><td></td><td></td><td class="bl add-lbl">首仓开</td><td class="r dim">—</td><td></td><td></td><td class="r">4358.1</td><td></td><td class="r">1 张</td><td class="r"><span class="trade-time"><span class="time-part">周一 09-21 20:27</span><span class="sub2"><span class="time-part">NY 周一 09-21 08:27</span></span></span></td></tr><tr class="sub L"><td></td><td></td><td class="bl add-lbl">加仓1</td><td class="r dim">—</td><td></td><td></td><td class="r">4350.1</td><td></td><td class="r">2 张</td><td class="r"><span class="trade-time"><span class="time-part">周一 09-21 22:00</span><span class="sub2"><span class="time-part">NY 周一 09-21 10:00</span></span></span></td></tr><tr class="sub sub-research"><td colspan="10"><div class="res-strip"><div class="res-items"><span>原始SL <b>4305.2</b></span><span>MFE <b class="pos">+0.42R</b> (+0.51%)</span><span>MAE <b class="neg">-1.00R</b> (-1.21%)</span><span>浮盈峰值 <b>+0.08 USDT</b> (回吐 0.23)</span><span>实际R <b class="neg">-2.94R</b> (首单1R估)</span></div><a class="res-link" href="mfe-mae.html#OKX-XAU-USDT-SWAP-1789993663842">研究详情 →</a></div></td></tr></tbody></table></div><label class='table-scroll' hidden>横向滚动<input type='range' min='0' max='0' step='any' value='0'></label></div></section>
 <script>
 (function () {
-  function syncOne(top, wrap) {
-    var inner = top.querySelector('.tscroll-inner');
-    if (!inner) return;
-    var sw = wrap.scrollWidth;
-    var cw = wrap.clientWidth;
-    if (sw > cw + 1) {
-      inner.style.width = sw + 'px';
-      top.classList.add('show');
-      top.scrollLeft = wrap.scrollLeft;
-    } else {
-      top.classList.remove('show');
+  document.querySelectorAll('.trade-table').forEach(function (section) {
+    var wrap = section.querySelector('.twrap');
+    var controls = section.querySelector('.table-scroll');
+    var slider = controls.querySelector('input');
+    function syncPosition() {
+      slider.value = wrap.scrollLeft;
     }
-  }
-  function syncAll() {
-    var tops = document.querySelectorAll('.tscroll-top');
-    for (var i = 0; i < tops.length; i++) {
-      var wrap = tops[i].nextElementSibling;
-      if (wrap && wrap.classList.contains('twrap')) syncOne(tops[i], wrap);
+    function syncSize() {
+      slider.max = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+      controls.hidden = Number(slider.max) === 0;
+      syncPosition();
     }
-  }
-  var tops = document.querySelectorAll('.tscroll-top');
-  for (var i = 0; i < tops.length; i++) {
-    (function (top) {
-      var wrap = top.nextElementSibling;
-      if (!wrap || !wrap.classList.contains('twrap')) return;
-      var lock = false;
-      top.addEventListener('scroll', function () {
-        if (lock) return;
-        lock = true;
-        wrap.scrollLeft = top.scrollLeft;
-        lock = false;
-      });
-      wrap.addEventListener('scroll', function () {
-        if (lock) return;
-        lock = true;
-        top.scrollLeft = wrap.scrollLeft;
-        lock = false;
-      });
-    })(tops[i]);
-  }
+    slider.addEventListener('input', function () {
+      wrap.scrollLeft = slider.valueAsNumber;
+    });
+    wrap.addEventListener('scroll', syncPosition, {passive: true});
+    wrap.addEventListener('wheel', function (event) {
+      if (!event.shiftKey || event.deltaX || !event.deltaY || controls.hidden) return;
+      var unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? wrap.clientWidth : 1;
+      wrap.scrollLeft += event.deltaY * unit;
+      event.preventDefault();
+    }, {passive: false});
+    var observer = new ResizeObserver(syncSize);
+    observer.observe(wrap);
+    observer.observe(wrap.querySelector('table'));
+    syncSize();
+  });
   document.addEventListener('click', function (e) {
     var tr = e.target.closest('tr.main');
     if (!tr) return;
     var tb = tr.closest('tbody.trade');
     if (!tb || !tb.querySelector('tr.sub')) return;
     tb.classList.toggle('open');
-    syncAll();
   });
-  window.addEventListener('resize', syncAll);
-  syncAll();
 })();
 </script>
 </body></html>

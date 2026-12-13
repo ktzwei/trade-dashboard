@@ -29,18 +29,16 @@ h2{font-size:.88rem;font-weight:600;color:var(--txt);margin-top:1.3rem}
 .card .v{font-size:.95rem;font-weight:650;margin-top:2px;
          font-variant-numeric:tabular-nums}
 .pos{color:var(--win)}.neg{color:var(--lose)}.mut{color:var(--be)}
-.tscroll-top{position:sticky;top:0;z-index:6;overflow-x:auto;overflow-y:hidden;
-             height:14px;background:var(--bg);margin-bottom:2px;display:none;
-             -webkit-overflow-scrolling:touch;
-             scrollbar-color:#4b4b55 var(--bg);scrollbar-width:thin}
-.tscroll-top.show{display:block}
-.tscroll-inner{height:1px}
-.tscroll-top::-webkit-scrollbar,.twrap::-webkit-scrollbar{height:8px}
-.tscroll-top::-webkit-scrollbar-track,.twrap::-webkit-scrollbar-track{background:var(--bg)}
-.tscroll-top::-webkit-scrollbar-thumb,.twrap::-webkit-scrollbar-thumb{background:#3f3f48;border-radius:4px}
-.tscroll-top::-webkit-scrollbar-thumb:hover,.twrap::-webkit-scrollbar-thumb:hover{background:#5a5a66}
 .twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;
        border:1px solid var(--line)}
+.trade-table .twrap{overscroll-behavior-x:contain}
+.trade-table:has(.table-scroll:not([hidden])) .twrap{scrollbar-width:none}
+.table-scroll:not([hidden]){display:flex}
+.table-scroll{position:sticky;bottom:0;z-index:2;align-items:center;gap:12px;
+              padding:4px 10px 4px 12px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--txt);font-size:.72rem;white-space:nowrap}
+.table-scroll input{flex:1;min-width:0;height:24px;margin:0;
+                    accent-color:#6ab0f3;color-scheme:dark;cursor:ew-resize}
 table{border-collapse:collapse;width:100%;font-size:.75rem;margin-top:.5rem}
 th{color:var(--dim);text-align:left;padding:7px 10px;font-size:.58rem;
    text-transform:uppercase;letter-spacing:.06em;font-weight:500;
@@ -104,7 +102,11 @@ tr.sub.sub-research td{white-space:normal;background:rgba(255,255,255,.02);
           border-radius:4px;padding:1px 5px}
 .res-link{color:#6ab0f3;text-decoration:none;white-space:nowrap;font-weight:500}
 .res-link:hover{text-decoration:underline}
-.t1{display:block;white-space:nowrap}
+.trade-table :is(th,td){padding-inline:8px}
+.trade-plan,.trade-time{margin-inline-start:auto;white-space:normal;overflow-wrap:anywhere}
+.trade-plan{width:clamp(8.5rem,15vw,11rem)}
+.trade-time{display:block;width:clamp(9.25rem,18vw,14rem)}
+.trade-time .time-part{display:inline-block}
 .hint{color:var(--dim);opacity:.8}
 .card .v .cs{display:block;font-size:.6rem;color:var(--dim);font-weight:400;margin-top:2px;
             letter-spacing:0;text-transform:none}
