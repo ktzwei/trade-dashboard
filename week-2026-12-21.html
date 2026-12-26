@@ -201,7 +201,7 @@ a.back:hover{text-decoration:underline}
   });
   document.addEventListener('click', function (e) {
     var tr = e.target.closest('tr.main');
-    if (!tr) return;
+    if (!tr || e.target.closest('a')) return;
     var tb = tr.closest('tbody.trade');
     if (!tb || !tb.querySelector('tr.sub')) return;
     tb.classList.toggle('open');
